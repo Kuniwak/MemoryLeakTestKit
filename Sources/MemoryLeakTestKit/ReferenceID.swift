@@ -19,6 +19,9 @@ public enum ReferenceID {
 
         case .none:
             self = .unknown(name: TypeName(of: target))
+
+        @unknown default:
+            self = .unknown(name: TypeName(of: target))
         }
     }
 }

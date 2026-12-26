@@ -1,8 +1,6 @@
 # MemoryLeakTestKit
 
 ![Swift 4.2 compatible](https://img.shields.io/badge/Swift%20version-4.2-green.svg)
-![CocoaPods](https://img.shields.io/cocoapods/v/MemoryLeakTestKit.svg)
-![Carthage](https://img.shields.io/badge/Carthage-compatible-green.svg)
 ![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![MIT license](https://img.shields.io/badge/lisence-MIT-yellow.svg)](https://github.com/Kuniwak/MemoryLeakTestKit/blob/master/LICENSE)
 
@@ -17,6 +15,19 @@ This library is under development.
 |:---------|:-------------|
 | Linux    | [![CircleCI](https://circleci.com/gh/Kuniwak/MemoryLeakTestKit/tree/master.svg?style=svg)](https://circleci.com/gh/Kuniwak/MemoryLeakTestKit/tree/master) |
 | iOS      | [![Build Status](https://app.bitrise.io/app/457e68f44175b9c9/status.svg?token=AHKnQJD43MfDtDeh8-88Nw&branch=master)](https://app.bitrise.io/app/457e68f44175b9c9) |
+
+
+## Installation
+
+### Swift Package Manager
+
+Add the package to the `dependencies` in your `Package.swift`:
+
+```swift
+.package(url: "https://github.com/Kuniwak/MemoryLeakTestKit.git", from: "0.0.2"),
+```
+
+Or in Xcode, select **File > Add Package Dependencies...** and enter the repository URL.
 
 
 ## Usage

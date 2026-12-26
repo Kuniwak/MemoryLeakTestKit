@@ -1,7 +1,9 @@
 // NOTE: Mirror.Child for values stored on lazy var become the following unreadable value:
-//       (label: propertyName + ".storage", value: Optional.some(value))
+//       Swift 4: (label: propertyName + ".storage", value: Optional.some(value))
+//       Swift 5+: (label: "$__lazy_storage_$_" + propertyName, value: Optional.some(value))
 public enum ReferencePathNormalization {
     public static let lazyStorageLabelSuffix = ".storage"
+    public static let lazyStorageLabelPrefix = "$__lazy_storage_$_"
     public static let optionalSomeLabel = "some"
 
 
@@ -92,7 +94,7 @@ public enum ReferencePathNormalization {
     public static func contextDependedNormalize(currentHint: Hint, nextHintIfExists: Hint?) -> ReferencePathComponent {
         switch (currentHint, nextHintIfExists) {
         case (.hasLazyStorageSuffix(label: let label), .some(.isOptionalSome)):
-            return .label(String(label.dropLast(self.lazyStorageLabelSuffix.count)))
+            return .label(self.lazyPropertyName(fromStorageLabel: label) ?? label)
         case (.hasLazyStorageSuffix(label: let label), _), (.none(.label(let label)), _):
             return .label(label)
         case (.none(.index(let index)), _):
@@ -106,6 +108,20 @@ public enum ReferencePathNormalization {
 
 
 
+    /// Returns the property name if the label is for a storage of a lazy var, otherwise returns nil.
+    static func lazyPropertyName(fromStorageLabel label: String) -> String? {
+        if label.hasPrefix(self.lazyStorageLabelPrefix) {
+            return String(label.dropFirst(self.lazyStorageLabelPrefix.count))
+        }
+
+        if label.hasSuffix(self.lazyStorageLabelSuffix) {
+            return String(label.dropLast(self.lazyStorageLabelSuffix.count))
+        }
+
+        return nil
+    }
+
+
     public enum Hint: Equatable {
         case none(NotNormalizedReferencePathComponent)
         case hasLazyStorageSuffix(label: String)
@@ -115,7 +131,7 @@ public enum ReferencePathNormalization {
         public init(_ component: NotNormalizedReferencePathComponent) {
             switch component {
             case .label(let label):
-                if label.hasSuffix(ReferencePathNormalization.lazyStorageLabelSuffix) {
+                if ReferencePathNormalization.lazyPropertyName(fromStorageLabel: label) != nil {
                     self = .hasLazyStorageSuffix(label: label)
                 }
                 else if (label == ReferencePathNormalization.optionalSomeLabel) {
