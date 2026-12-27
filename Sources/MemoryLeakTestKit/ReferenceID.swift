@@ -20,7 +20,7 @@ public enum ReferenceID {
         case .none:
             self = .unknown(name: TypeName(of: target))
 
-        @unknown default:
+        default:
             self = .unknown(name: TypeName(of: target))
         }
     }
@@ -44,17 +44,17 @@ extension ReferenceID: Equatable {
 
 
 extension ReferenceID: Hashable {
-    public var hashValue: Int {
+    public func hash(into hasher: inout Hasher) {
         switch self {
         case .anyReferenceType(name: _, objectIdentifier: let objectIdentifier):
-            return objectIdentifier.hashValue
+            hasher.combine(objectIdentifier)
 
         case .anyValueType:
             // NOTE: Any values should not be identical.
-            return 0
+            hasher.combine(0)
 
         case .unknown:
-            return 1
+            hasher.combine(1)
         }
     }
 }

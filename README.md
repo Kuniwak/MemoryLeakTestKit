@@ -1,6 +1,6 @@
 # MemoryLeakTestKit
 
-![Swift 4.2 compatible](https://img.shields.io/badge/Swift%20version-4.2-green.svg)
+![Swift 6.0 compatible](https://img.shields.io/badge/Swift%20version-6.0-green.svg)
 ![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-green.svg)
 [![MIT license](https://img.shields.io/badge/lisence-MIT-yellow.svg)](https://github.com/Kuniwak/MemoryLeakTestKit/blob/master/LICENSE)
 

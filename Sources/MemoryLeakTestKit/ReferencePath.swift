@@ -1,4 +1,4 @@
-public struct ReferencePath: Hashable {
+public struct ReferencePath: Hashable, Sendable {
     public let components: [ReferencePathComponent]
 
 
