@@ -103,6 +103,19 @@ class ReferencePathNormalizationTests: XCTestCase {
                     .label("label"),
                 ]
             ),
+            #line: (
+                input: [
+                    .label("label"),
+                    .label("$__lazy_storage_$_fake"),
+                    .label("some"),
+                    .label("label"),
+                ],
+                expected: [
+                    .label("label"),
+                    .label("fake"),
+                    .label("label"),
+                ]
+            ),
         ]
 
         testCases.forEach { tuple in
@@ -141,6 +154,10 @@ class ReferencePathNormalizationTests: XCTestCase {
             #line: (
                 input: .label("label.storage"),
                 expected: .hasLazyStorageSuffix(label: "label.storage")
+            ),
+            #line: (
+                input: .label("$__lazy_storage_$_label"),
+                expected: .hasLazyStorageSuffix(label: "$__lazy_storage_$_label")
             ),
             #line: (
                 input: .label("some"),
