@@ -1,4 +1,4 @@
-public enum ReferencePathComponent: Hashable {
+public enum ReferencePathComponent: Hashable, Sendable {
     case label(String)
     case index(Int)
     case noLabel

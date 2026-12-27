@@ -274,7 +274,8 @@ class MemoryLeakDetectorTests: XCTestCase {
         }
 
 
-        public static let global = ReferenceOwner()
+        // NOTE: XCTest runs the test cases of this target serially.
+        nonisolated(unsafe) public static let global = ReferenceOwner()
     }
 
 
@@ -291,9 +292,4 @@ class MemoryLeakDetectorTests: XCTestCase {
             (name: "Extra leaked objects", body: extraLeakedObjects),
         ])))
     }
-
-
-    static let allTests: [(String, (MemoryLeakDetectorTests) -> () throws -> Void)] = [
-        ("testMemoryLeak", testMemoryLeak),
-    ]
 }
